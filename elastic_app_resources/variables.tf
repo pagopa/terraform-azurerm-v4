@@ -52,8 +52,13 @@ variable "configuration" {
   description = "Configuration for this application"
 
   validation {
-    condition     = alltrue([for f in try(var.configuration.log_filtering.field_filtering.filters, []) : contains(["flat", "object"], f.field_structure)])
+    condition     = alltrue([for f in coalesce(try(var.configuration.log_filtering.field_filtering.filters, null), []) : contains(["flat", "object"], f.field_structure)])
     error_message = "configuration.log_filtering.field_filtering.filters[*].field_structure must be either \"flat\" or \"object\". Used by '${var.application_name}' application"
+  }
+
+  validation {
+    condition     = !try(var.configuration.log_filtering.field_filtering.enabled, false) || length(coalesce(try(var.configuration.log_filtering.field_filtering.filters, null), [])) > 0
+    error_message = "configuration.log_filtering.field_filtering.filters must be defined and not empty when field_filtering.enabled is true. Used by '${var.application_name}' application"
   }
 
   validation {
@@ -84,6 +89,12 @@ variable "default_log_filtering" {
     })
   })
   description = "(Optional) Default log filtering configuration to be used for all applications. If not provided, this default will be used"
+
+  validation {
+    condition     = !var.default_log_filtering.field_filtering.enabled || length(var.default_log_filtering.field_filtering.filters) > 0
+    error_message = "default_log_filtering.field_filtering.filters must be defined and not empty when field_filtering.enabled is true."
+  }
+
   default = {
     sampling = {
       enabled    = true
