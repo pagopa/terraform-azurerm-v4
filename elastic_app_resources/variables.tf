@@ -40,18 +40,20 @@ variable "configuration" {
         }))
       }))
       field_filtering = optional(object({
-        enabled         = bool
-        field           = optional(string, "log.level")
-        field_structure = optional(string, "flat")
-        values          = optional(list(string), ["DEBUG", "TRACE"])
+        enabled = bool
+        filters = optional(list(object({
+          field           = string
+          values          = list(string)
+          field_structure = optional(string, "flat")
+        })))
       }))
     }))
   })
   description = "Configuration for this application"
 
   validation {
-    condition     = can(var.configuration.log_filtering.field_filtering.field_structure) ? contains(["flat", "object"], try(var.configuration.log_filtering.field_filtering.field_structure, "flat")) : true
-    error_message = "configuration.log_filtering.field_filtering.field_structure must be either \"flat\" or \"object\". Used by '${var.application_name}' application"
+    condition     = alltrue([for f in try(var.configuration.log_filtering.field_filtering.filters, []) : contains(["flat", "object"], f.field_structure)])
+    error_message = "configuration.log_filtering.field_filtering.filters[*].field_structure must be either \"flat\" or \"object\". Used by '${var.application_name}' application"
   }
 
   validation {
@@ -73,10 +75,12 @@ variable "default_log_filtering" {
       })
     })
     field_filtering = object({
-      enabled         = bool
-      field           = string
-      field_structure = string
-      values          = list(string)
+      enabled = bool
+      filters = list(object({
+        field           = string
+        values          = list(string)
+        field_structure = string
+      }))
     })
   })
   description = "(Optional) Default log filtering configuration to be used for all applications. If not provided, this default will be used"
@@ -91,10 +95,12 @@ variable "default_log_filtering" {
       }
     }
     field_filtering = {
-      enabled         = true
-      field           = "log.level"
-      field_structure = "flat"
-      values          = ["DEBUG", "TRACE"]
+      enabled = true
+      filters = [{
+        field           = "log.level"
+        values          = ["DEBUG", "TRACE"]
+        field_structure = "flat"
+      }]
     }
   }
 }
