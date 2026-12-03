@@ -40,18 +40,16 @@ locals {
     }
     field_filtering : {
       enabled : try(var.configuration.log_filtering.field_filtering.enabled, var.default_log_filtering.field_filtering.enabled)
-      field : try(var.configuration.log_filtering.field_filtering.field, var.default_log_filtering.field_filtering.field)
-      field_structure : try(var.configuration.log_filtering.field_filtering.field_structure, var.default_log_filtering.field_filtering.field_structure)
-      values : try(var.configuration.log_filtering.field_filtering.values, var.default_log_filtering.field_filtering.values)
+      filters : coalesce(try(var.configuration.log_filtering.field_filtering.filters, null), var.default_log_filtering.field_filtering.filters)
     }
   }
 
   embedded_processors = flatten([
-    # drop documents based on log level filtering
-    local.log_filtering_configuration.field_filtering.enabled ? [jsondecode(templatefile("${path.module}/processor/drop_field_value.json", {
-      field                = local.log_filtering_configuration.field_filtering.field_structure == "object" ? join("?.", split(".", local.log_filtering_configuration.field_filtering.field)) : local.log_filtering_configuration.field_filtering.field
-      filtered_values_json = join(",", [for l in local.log_filtering_configuration.field_filtering.values : "\\\"${l}\\\""])
-      field_structure      = local.log_filtering_configuration.field_filtering.field_structure
+    # drop documents based on field/values filters (one drop processor per filter)
+    local.log_filtering_configuration.field_filtering.enabled ? [for f in local.log_filtering_configuration.field_filtering.filters : jsondecode(templatefile("${path.module}/processor/drop_field_value.json", {
+      field                = f.field_structure == "object" ? join("?.", split(".", f.field)) : f.field
+      filtered_values_json = join(",", [for l in f.values : "\\\"${l}\\\""])
+      field_structure      = f.field_structure
     }))] : [],
     # drop documents based on sampling percentage
     local.log_filtering_configuration.sampling.enabled ? [jsondecode(templatefile("${path.module}/processor/drop_sampling.json", {
