@@ -33,6 +33,8 @@ data "external" "subnet_cidr" {
     used_cidrs     = jsonencode([for subnet_name in data.azurerm_virtual_network.vnet.subnets : data.azurerm_subnet.subnet[subnet_name].address_prefix])
     starting_cidr  = data.azurerm_virtual_network.vnet.address_space[0]
     desired_prefix = module.idh_loader.idh_resource_configuration.prefix_length
+    # used to scope the lock/ledger to a single vnet when multiple subnets are allocated in the same apply
+    vnet_id = data.azurerm_virtual_network.vnet.id
   }
 }
 
