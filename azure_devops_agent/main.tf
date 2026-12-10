@@ -48,8 +48,16 @@ resource "azurerm_linux_virtual_machine_scale_set" "this" {
 
   os_disk {
     storage_account_type   = var.storage_sku
-    caching                = "ReadWrite"
+    caching                = var.ephemeral_os_disk ? "ReadOnly" : "ReadWrite"
     disk_encryption_set_id = var.encryption_set_id
+
+    dynamic "diff_disk_settings" {
+      for_each = var.ephemeral_os_disk ? [1] : []
+      content {
+        option    = "Local"
+        placement = var.ephemeral_os_disk_placement
+      }
+    }
   }
 
   admin_ssh_key {

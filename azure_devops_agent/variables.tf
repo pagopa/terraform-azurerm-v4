@@ -132,6 +132,24 @@ variable "force_deletion_enabled" {
   default     = null
 }
 
+variable "ephemeral_os_disk" {
+  type        = bool
+  description = "(Optional) Should the OS Disk be an Ephemeral OS Disk (local to the host, no network storage round-trip at provisioning time)? Requires a vm_sku with local/temp disk capacity (e.g. a Ddsv5 size), and forces os_disk caching to ReadOnly."
+  default     = false
+}
+
+variable "ephemeral_os_disk_placement" {
+  type        = string
+  description = "(Optional) Where to store the Ephemeral OS Disk. Possible values are CacheDisk and ResourceDisk. Only used when ephemeral_os_disk is true."
+  default     = "ResourceDisk"
+
+  validation {
+    condition     = contains(["CacheDisk", "ResourceDisk"], var.ephemeral_os_disk_placement)
+    error_message = "Allowed values for `ephemeral_os_disk_placement` are 'CacheDisk' or 'ResourceDisk'"
+  }
+}
+
+
 variable "tags" {
   type        = map(any)
   description = "Tags"
