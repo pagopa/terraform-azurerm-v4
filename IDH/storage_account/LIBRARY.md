@@ -30,6 +30,7 @@
 | pagopa | dev |  basic | No | Kind: StorageV2, tier: Standard, min replication: LRS, access tier: Hot, public: False, PiT restore: False, PiT Retention: 0, sftp: False |
 | pagopa | dev |  ~~basic_public~~ | **Yes** | Kind: StorageV2, tier: Standard, min replication: LRS, access tier: Hot, public: True, PiT restore: False, PiT Retention: 0, sftp: False |
 | pagopa | dev |  sftp | No | Kind: StorageV2, tier: Standard, min replication: LRS, access tier: Hot, public: True, PiT restore: False, PiT Retention: 0, sftp: True |
+| pagopa | dev |  sftp_pe | No | Kind: StorageV2, tier: Standard, min replication: LRS, access tier: Hot, public: True, PiT restore: False, PiT Retention: 0, sftp: True |
 |---|---|---|---|
 | pagopa | prod |  backup30 | No | Kind: StorageV2, tier: Standard, min replication: ZRS, access tier: Hot, public: False, PiT restore: True, PiT Retention: 30, sftp: False |
 | pagopa | prod |  backup7 | No | Kind: StorageV2, tier: Standard, min replication: ZRS, access tier: Hot, public: False, PiT restore: True, PiT Retention: 7, sftp: False |
