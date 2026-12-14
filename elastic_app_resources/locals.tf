@@ -11,7 +11,7 @@ locals {
 
   index_custom_component = { for k, v in var.configuration.indexTemplate : k => jsondecode(templatefile("${var.library_index_custom_path}/${lookup(v, "customComponent", var.default_custom_component_name)}.json", merge({
     name      = "${k}-${local.application_id}"
-    pipeline  = elasticstack_elasticsearch_ingest_pipeline.ingest_pipeline[k].name
+    pipeline  = try(elasticstack_elasticsearch_ingest_pipeline.ingest_pipeline[k].name, "")
     lifecycle = "${var.target_name}-${var.target_env}-${var.ilm_name}-ilm"
   }, var.custom_index_component_parameters))) }
 
