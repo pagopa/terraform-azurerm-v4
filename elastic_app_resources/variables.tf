@@ -17,7 +17,7 @@ variable "configuration" {
       indexPatterns    = list(string)
       customComponent  = optional(string, null)
       packageComponent = optional(string, null)
-      ingestPipeline   = string
+      ingestPipeline   = optional(string, null)
     }))
     dataStream = list(string)
     dataView = object({
