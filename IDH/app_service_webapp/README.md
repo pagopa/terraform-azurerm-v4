@@ -133,6 +133,7 @@ module "metabase_app_service" {
 | <a name="input_sticky_settings"></a> [sticky\_settings](#input\_sticky\_settings) | (Optional) A list of app\_setting names that the Linux Function App will not swap between Slots when a swap operation is triggered | `list(string)` | `[]` | no |
 | <a name="input_subnet_id"></a> [subnet\_id](#input\_subnet\_id) | (Deprecated) Subnet id wether you want to integrate the app service to a subnet.  Use 'embedded\_subnet' instead | `string` | `null` | no |
 | <a name="input_tags"></a> [tags](#input\_tags) | n/a | `string` | `""` | no |
+| <a name="input_user_identity_ids"></a> [user\_identity\_ids](#input\_user\_identity\_ids) | A list of User Assigned Managed Identity IDs to be assigned to this App Service. | `list(string)` | `[]` | no |
 
 ## Outputs
 

@@ -205,3 +205,15 @@ variable "ruby_version" {
   type    = string
   default = null
 }
+
+variable "system_identity_enabled" {
+  type        = bool
+  description = "(Optional) Enable the System Assigned Managed Identity and create the relative Service Principal. Defaults to true."
+  default     = true
+}
+
+variable "user_identity_ids" {
+  type        = list(string)
+  description = "(Optional) A list of User Assigned Managed Identity IDs to be assigned to this App Service Slot."
+  default     = []
+}
