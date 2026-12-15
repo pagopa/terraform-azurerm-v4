@@ -26,7 +26,7 @@ locals {
     }
   }
 
-  ingest_pipeline = { for k, v in var.configuration.indexTemplate : k => jsondecode(file("${var.library_ingest_pipeline_path}/${v.ingestPipeline}.json")) if v.ingestPipeline != null}
+  ingest_pipeline = { for k, v in var.configuration.indexTemplate : k => jsondecode(file("${var.library_ingest_pipeline_path}/${v.ingestPipeline}.json")) if v.ingestPipeline != null }
 
   log_filtering_configuration = {
     sampling : {
