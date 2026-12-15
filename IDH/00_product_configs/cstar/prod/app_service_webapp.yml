@@ -8,6 +8,7 @@ basic:
   client_cert_enabled: false
   premium_plan_auto_scale_enabled: false
   ip_restriction_default_action: "Deny"
+  system_identity_enabled: true
   slot_staging_enabled: false
   autoscale_enabled: false
   autoscale_default_capacity: 3
@@ -23,6 +24,7 @@ basic_high_performance:
   client_cert_enabled: false
   premium_plan_auto_scale_enabled: false
   ip_restriction_default_action: "Deny"
+  system_identity_enabled: true
   slot_staging_enabled: true
   autoscale_enabled: true
   autoscale_default_capacity: 3
@@ -38,6 +40,7 @@ premium:
   client_cert_enabled: false
   premium_plan_auto_scale_enabled: false
   ip_restriction_default_action: "Deny"
+  system_identity_enabled: true
   slot_staging_enabled: true
   autoscale_enabled: true
   autoscale_default_capacity: 3
@@ -53,6 +56,7 @@ premium_low_load:
   client_cert_enabled: false
   premium_plan_auto_scale_enabled: false
   ip_restriction_default_action: "Deny"
+  system_identity_enabled: true
   slot_staging_enabled: true
   autoscale_enabled: true
   autoscale_default_capacity: 1
@@ -68,6 +72,7 @@ premium_high_performance:
   client_cert_enabled: false
   premium_plan_auto_scale_enabled: false
   ip_restriction_default_action: "Deny"
+  system_identity_enabled: true
   slot_staging_enabled: true
   autoscale_enabled: true
   autoscale_default_capacity: 3

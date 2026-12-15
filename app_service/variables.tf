@@ -274,3 +274,15 @@ variable "premium_plan_auto_scale_enabled" {
   description = "(Optional) Should the Premium Plan auto scale be enabled. Defaults to false."
   default     = false
 }
+
+variable "system_identity_enabled" {
+  type        = bool
+  description = "(Optional) Enable the System Assigned Managed Identity and create the relative Service Principal. Defaults to true."
+  default     = true
+}
+
+variable "user_identity_ids" {
+  type        = list(string)
+  description = "(Optional) A list of User Assigned Managed Identity IDs to be assigned to this App Service."
+  default     = []
+}

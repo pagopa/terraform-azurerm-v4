@@ -79,6 +79,8 @@ module "main_slot" {
   allowed_service_tags            = var.allowed_service_tags
   auto_heal_enabled               = var.auto_heal_enabled
   auto_heal_settings              = var.auto_heal_settings
+  system_identity_enabled         = module.idh_loader.idh_resource_configuration.system_identity_enabled
+  user_identity_ids               = var.user_identity_ids
 
   subnet_id                = var.embedded_subnet.enabled ? module.egress_snet[0].subnet_id : var.subnet_id
   docker_image             = var.docker_image
@@ -155,6 +157,8 @@ module "staging_slot" {
   auto_heal_enabled  = var.auto_heal_enabled
   auto_heal_settings = var.auto_heal_settings
 
+  system_identity_enabled = module.idh_loader.idh_resource_configuration.system_identity_enabled
+  user_identity_ids       = var.user_identity_ids
 
   tags = var.tags
 }

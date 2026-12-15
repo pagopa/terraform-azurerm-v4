@@ -103,8 +103,12 @@ resource "azurerm_linux_web_app_slot" "this" {
     }
   }
 
-  identity {
-    type = "SystemAssigned"
+  dynamic "identity" {
+    for_each = var.system_identity_enabled || length(var.user_identity_ids) > 0 ? [1] : []
+    content {
+      type         = var.system_identity_enabled && length(var.user_identity_ids) > 0 ? "SystemAssigned, UserAssigned" : var.system_identity_enabled ? "SystemAssigned" : "UserAssigned"
+      identity_ids = length(var.user_identity_ids) > 0 ? var.user_identity_ids : null
+    }
   }
 
   tags = var.tags
