@@ -297,7 +297,8 @@ module "replica" {
   high_availability_enabled = false
   pgbouncer_enabled         = local.pgbouncer_enabled
 
-  storage_mb = module.idh_loader.idh_resource_configuration.storage_mb
+  storage_mb        = module.idh_loader.idh_resource_configuration.storage_mb
+  auto_grow_enabled = var.auto_grow_enabled
 
   source_server_id = module.pgflex.id #NEWGPD-DB : DEPRECATED switch to new istance postgres_flexible_server_private_db
 

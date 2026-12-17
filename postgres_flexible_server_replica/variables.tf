@@ -211,3 +211,9 @@ variable "tags" {
   type = map(any)
 }
 
+variable "auto_grow_enabled" {
+  type        = bool
+  default     = false
+  description = "(Optional) Is the storage auto grow for PostgreSQL Flexible Server enabled? Defaults to false"
+}
+
